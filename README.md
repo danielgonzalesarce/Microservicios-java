@@ -1,6 +1,6 @@
 # Sistema de Microservicios con Spring Cloud
 
-Sistema de microservicios desarrollado con Spring Boot, Spring Cloud, Eureka Server y API Gateway. Incluye servicios de Categorías y Productos con comunicación entre microservicios mediante Feign Client. Integración con PostgreSQL y pruebas con Postman.
+Sistema completo de microservicios desarrollado con Spring Boot, Spring Cloud, Eureka Server y API Gateway. Incluye servicios de Categorías y Productos con comunicación entre microservicios mediante Feign Client. Frontend desarrollado con React y Vite con diseño profesional y sistema de datos mock para desarrollo offline. Integración con PostgreSQL.
 
 ## 🏗️ Arquitectura
 
@@ -8,9 +8,11 @@ Sistema de microservicios desarrollado con Spring Boot, Spring Cloud, Eureka Ser
 - **Categoria Service** (Puerto 8081) - Gestión de categorías
 - **Producto Service** (Puerto 8082) - Gestión de productos con integración a categorías
 - **API Gateway** (Puerto 8080) - Punto de entrada único para los microservicios
+- **Frontend React** (Puerto 5173) - Interfaz web profesional con datos mock
 
 ## 🛠️ Tecnologías
 
+### Backend
 - Spring Boot 3.5.8
 - Spring Cloud 2025.0.0
 - Spring Cloud Netflix Eureka
@@ -22,12 +24,23 @@ Sistema de microservicios desarrollado con Spring Boot, Spring Cloud, Eureka Ser
 - Lombok
 - Maven
 
+### Frontend
+- React 19.2.0
+- Vite 7.2.5
+- React Router DOM 7.9.6
+- Axios 1.13.2
+- CSS3 con gradientes y animaciones
+
 ## 📋 Requisitos
 
+### Backend
 - Java 17+
 - Maven 3.6+
 - PostgreSQL 17
-- Git
+
+### Frontend
+- Node.js 16+
+- npm o yarn
 
 ## 🚀 Instalación
 
@@ -45,11 +58,20 @@ CREATE DATABASE db_producto;
 
 3. Configurar las credenciales de PostgreSQL en `application.properties` de cada servicio.
 
-4. Ejecutar los servicios en el siguiente orden:
+4. Ejecutar los servicios backend en el siguiente orden:
    - Eureka Server
    - Categoria Service
    - Producto Service
    - API Gateway
+
+5. Ejecutar el frontend:
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+El frontend estará disponible en `http://localhost:5173`
 
 ## 📡 Endpoints
 
@@ -71,11 +93,26 @@ CREATE DATABASE db_producto;
 
 ```
 microservicios-app/
-├── eureka-server/
-├── categoria-service/
-├── producto-service/
-└── api-gateway/
+├── eureka-server/          # Servidor de descubrimiento de servicios
+├── categoria-service/      # Microservicio de categorías
+├── producto-service/       # Microservicio de productos
+├── api-gateway/           # Gateway API con CORS y routing
+└── frontend/              # Aplicación React con Vite
+    ├── src/
+    │   ├── components/    # Componentes React
+    │   ├── services/      # Servicios API y datos mock
+    │   └── App.jsx        # Componente principal
+    └── package.json
 ```
+
+## 🎨 Características del Frontend
+
+- **Dashboard Profesional**: Panel de bienvenida con estadísticas en tiempo real
+- **Diseño Moderno**: Interfaz con gradientes, animaciones y efectos hover
+- **Datos Mock**: Sistema de fallback automático cuando el backend no está disponible
+- **Responsive**: Diseño adaptable a diferentes tamaños de pantalla
+- **Validaciones**: Formularios con validación completa
+- **CRUD Completo**: Gestión completa de categorías y productos
 
 ## 👤 Autor
 

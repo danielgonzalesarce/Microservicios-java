@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class ProductoService {
@@ -25,6 +24,9 @@ public class ProductoService {
     }
     
     public ProductoResponse obtenerPorId(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("El ID no puede ser nulo");
+        }
         Producto producto = productoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + id));
         
@@ -53,10 +55,19 @@ public class ProductoService {
     }
     
     public Producto crear(Producto producto) {
+        if (producto == null) {
+            throw new IllegalArgumentException("El producto no puede ser nulo");
+        }
         return productoRepository.save(producto);
     }
     
     public Producto actualizar(Long id, Producto datosProducto) {
+        if (id == null) {
+            throw new IllegalArgumentException("El ID no puede ser nulo");
+        }
+        if (datosProducto == null) {
+            throw new IllegalArgumentException("Los datos del producto no pueden ser nulos");
+        }
         Producto productoExistente = productoRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
         
@@ -68,6 +79,9 @@ public class ProductoService {
     }
     
     public void eliminar(Long id) {
+        if (id == null) {
+            throw new IllegalArgumentException("El ID no puede ser nulo");
+        }
         if (!productoRepository.existsById(id)) {
             throw new RuntimeException("Producto no encontrado");
         }
